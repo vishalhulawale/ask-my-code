@@ -1,7 +1,6 @@
-from pinecone import Pinecone
+from pinecone import Pinecone, EmbedQuery
 import os
 import time
-
 
 pc = Pinecone(api_key = os.environ.get("PINECONE_API_KEY"))
 
@@ -21,3 +20,20 @@ def upsert_file_chunks(chunk_list: list[dict]):
                 break
             time.sleep(2**attempt)
             result = index.documents.batch_upsert(namespace = "shopkart-api", documents = retryable)
+
+def search_documents(query: str):
+    """
+    Search documents based on user query
+    """
+    index = pc.index("ask-my-code")
+    matched_documents = index.documents.search(
+        namespace="shopkart-api",
+        top_k=5,
+        score_by=[EmbedQuery(
+            field="chunk_text",
+            query=query
+        )],
+        include_fields=["chunk_text", "file_path", "start", "end"]
+    )
+
+    return matched_documents.matches
