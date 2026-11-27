@@ -6,6 +6,9 @@ import time
 pc = Pinecone(api_key = os.environ.get("PINECONE_API_KEY"))
 
 def upsert_file_chunks(chunk_list: list[dict]):
+    """
+    Upsert chunks in pinecone db
+    """
     index = pc.index("ask-my-code")
     result = index.documents.batch_upsert(namespace = "shopkart-api", documents = chunk_list)
 
