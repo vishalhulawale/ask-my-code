@@ -25,6 +25,6 @@ def get_chunk_id(repo_path: str, file_path:str, line_start: int, line_end:int):
     """
     Generated unique identifier for chunk
     """
-    repo_name = Path(repo_path).name
+    repo = Path(repo_path).name
     relative_path = Path(file_path).relative_to(Path(repo_path))
-    return f"{repo_name}:{relative_path}:L{line_start}-L{line_end}"
+    return f"{repo}:{relative_path}:L{line_start}-L{line_end}"
