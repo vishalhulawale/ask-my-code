@@ -7,7 +7,6 @@ import sys
 
 load_dotenv()
 
-
 def ask_llm(client, history):
     message = client.messages.create(
     max_tokens=1024,

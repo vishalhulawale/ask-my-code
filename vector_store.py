@@ -37,3 +37,11 @@ def search_documents(query: str):
     )
 
     return matched_documents.matches
+
+def delete_documents(file_path:str):
+    """
+    Search and delete records using file_path
+    """
+    index = pc.index("ask-my-code")
+    return index.documents.delete(namespace="shopkart-api", filter={"file_path": {"$eq": file_path}})
+
